@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Doğum Günün Kutlu Olsun Zehra 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle, #5dade2, #154360);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    animation: bgpulse 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgpulse {
+    from { background: radial-gradient(circle, #5dade2, #154360); }
+    to { background: radial-gradient(circle, #85c1e9, #1a5276); }
+  }
+
+  .container { padding: 20px; }
+
+  .cake {
+    font-size: 120px;
+    transition: transform 0.5s;
+  }
+
+  .cake.jump {
+    transform: translateY(-25px) scale(1.15);
+  }
+
+  .candles {
+    font-size: 28px;
+    animation: flicker 0.8s infinite;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+
+  .text {
+    margin-top: 15px;
+    font-size: 18px;
+    opacity: 0.9;
+  }
+
+  .hidden { display: none; }
+
+  .message {
+    font-size: 26px;
+    line-height: 1.5;
+    animation: fade 0.6s ease;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .confetti {
+    position: fixed;
+    top: -10px;
+    font-size: 22px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="screen1">
+  <div class="candles">
+    🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️<br>
+    🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️
+  </div>
+  <div class="cake" id="cake">🎂</div>
+  <div class="text">
+    Bir dilek tut…<br>
+    Hazırsan ekrana dokun 🎈
+  </div>
+</div>
+
+<div class="container hidden" id="screen2">
+  <div class="message">
+    🎉 <strong>Doğum Günün Kutlu Olsun Zehra</strong> 🎉<br><br>
+    16 yaşın sana mutluluk,<br>
+    güzel anılar ve bol gülümseme getirsin 💙<br><br>
+    Umarım yüzünde küçük bir gülümseme bırakabilmiştir 😊
+  </div>
+</div>
+
+<script>
+  let done = false;
+
+  function launchConfetti() {
+    const icons = ["💙","🎉","✨","🎈","💙"];
+    for (let i = 0; i < 100; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.textContent = icons[Math.floor(Math.random() * icons.length)];
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.fontSize = (18 + Math.random() * 12) + "px";
+      c.style.animationDuration = (2 + Math.random() * 3) + "s";
+      c.style.opacity = 0.8 + Math.random()*0.2;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  function jumpCake() {
+    const cake = document.getElementById("cake");
+    cake.classList.add("jump");
+    setTimeout(() => cake.classList.remove("jump"), 600);
+  }
+
+  function doubleJumpCake() {
+    jumpCake();
+    setTimeout(jumpCake, 300);
+  }
+
+  document.body.addEventListener("click", () => {
+    if (done) return;
+    done = true;
+
+    document.querySelector(".candles").style.opacity = "0.2";
+    doubleJumpCake();
+
+    setTimeout(() => {
+      document.getElementById("screen1").classList.add("hidden");
+      document.getElementById("screen2").classList.remove("hidden");
+      launchConfetti();
+    }, 1000);
+  });
+</script>
+
+</body>
+</html>
